@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TransplantLab is an interactive educational website about human organs and organ transplantation.">
+  <title>LearnAnatomy | Interactive Anatomy</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js">
+  </script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#">Learn<span>Anatomy</span></a>
+
+  <nav>
+    <a href="#explorer">Anatomy</a>
+    <a href="#diseases">Disorders</a>
+    <a href="#lab">Virtual Lab</a>
+    <a href="#process">Process</a>
+  </nav>
+
+  <span class="nav-label">Easiest and most effective learning</span>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+    <p class="eyebrow">MEDICAL LEARNING FOR FUTURE DOCTORS</p>
+
+      <h1>
+        Explore the human body.
+        <span>Understand the human anatomy easy and effectively.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover how human organs function explore different organ
+        disorders and learn how transplantation can help patients
+        with severe organ disease.
+      </p>
+
+      <a class="primary-button" href="#explorer">
+        Start exploring <span>↗</span>
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-number">3D</div>
+      <p>Model for future doctors</p>
+      <div class="hero-divider"></div>
+      <p>Explore · Understand · Learn</p>
+    </div>
+  </section>
+
+
+  <!-- 01 ANATOMY EXPLORER -->
+  <section id="explorer" class="section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / ANATOMY EXPLORER</p>
+        <h2>Explore human organs</h2>
+        <p class="section-description">
+          Rotate and examine anatomical 3D models.
+        </p>
+      </div>
+
+      <span class="section-tag">3D ANATOMY</span>
+    </div>
+
+    <div class="explorer-grid">
+
+      <div class="panel main-model-panel">
+        <div class="panel-heading">
+          <span>ANATOMICAL HUMAN TORSO</span>
+          <span class="muted-label">ROTATE and ZOOM</span>
+        </div>
+
+        <model-viewer
+          id="bodyModel"
+          src="https://cdn.mint.gg/owned-artifacts/f1b3a80807d23f8693bbc5a9f4b851acfeb8bd0b92312f2e1a3d4f47d06bc450"
+          alt="Anatomical human torso with visible internal organs"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="2000"
+          rotation-per-second="12deg"
+          shadow-intensity="1"
+          exposure="1"
+          environment-image="neutral"
+          touch-action="pan-y">
+        </model-viewer>
+
+        <p class="model-caption">
+          Educational anatomical torso model
+        </p>
+      </div>
+
+
+      <div class="panel organ-panel">
+
+        <div class="panel-heading">
+          <span>ORGAN EXPLORER</span>
+          <span class="muted-label">SELECT ORGAN</span>
+        </div>
+
+        <div class="organ-model-container">
+          <model-viewer
+            id="organModel"
+            src="https://cdn.mint.gg/owned-artifacts/8d176044750daa7a9674dc01a416e8e50bc4294d2c99ee1c87c2587ec9d1dae9"
+            alt="3D heart model"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            exposure="1"
+            environment-image="neutral"
+            touch-action="pan-y">
+          </model-viewer>
+        </div>
+
+        <p class="eyebrow" id="organCategory">CIRCULATORY SYSTEM</p>
+        <h3 id="organName">Heart</h3>
+        <p class="organ-description" id="organDescription"></p>
+
+        <div class="info-box">
+          <h4>Main functions</h4>
+          <p id="organFunction"></p>
+        </div>
+
+        <div class="info-box">
+          <h4>Why might it need transplantation?</h4>
+          <p id="organReason"></p>
+        </div>
+
+        <div class="organ-buttons">
+          <button class="organ-button active" data-organ="heart">Heart</button>
+          <button class="organ-button" data-organ="lungs">Lungs</button>
+          <button class="organ-button" data-organ="liver">Liver</button>
+          <button class="organ-button" data-organ="kidneys">Kidneys</button>
+        </div>
+
+        <p class="small-hint">
+          Drag the model to rotate it. Scroll to zoom.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- 02 DISEASE LIBRARY -->
+  <section id="diseases" class="section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / MEDICAL KNOWLEDGE</p>
+        <h2>Organ functions & diseases</h2>
+        <p class="section-description">
+          Learn how organs work and how different disorders affect them.
+        </p>
+      </div>
+
+      <span class="section-tag">LEARNING LIBRARY</span>
+    </div>
+
+    <div class="disease-layout">
+
+      <aside class="panel disease-sidebar">
+        <p class="eyebrow">CHOOSE AN ORGAN</p>
+
+        <button class="disease-button active" data-disease="heart">
+          <span>♥</span> Heart
+        </button>
+
+        <button class="disease-button" data-disease="lungs">
+          <span>◉</span> Lungs
+        </button>
+
+        <button class="disease-button" data-disease="liver">
+          <span>◆</span> Liver
+        </button>
+
+        <button class="disease-button" data-disease="kidneys">
+          <span>◈</span> Kidneys
+        </button>
+      </aside>
+
+
+      <div class="panel disease-main">
+
+        <div class="disease-intro">
+          <div>
+            <p class="eyebrow" id="diseaseCategory">CIRCULATORY SYSTEM</p>
+            <h3 id="diseaseTitle">The Heart</h3>
+            <p id="diseaseIntro"></p>
+          </div>
+
+          <div class="disease-image">
+            <model-viewer
+              id="diseaseModel"
+              src="https://cdn.mint.gg/owned-artifacts/8d176044750daa7a9674dc01a416e8e50bc4294d2c99ee1c87c2587ec9d1dae9"
+              alt="Anatomical model of the selected organ"
+              camera-controls
+              auto-rotate
+              shadow-intensity="1"
+              exposure="1"
+              environment-image="neutral">
+            </model-viewer>
+          </div>
+        </div>
+
+<div id="kidneyAnatomy" class="kidney-anatomy" hidden>
+  <div>
+    <p class="eyebrow">KIDNEY ANATOMY</p>
+    <h4>Inside the kidney</h4>
+    <p>
+      Explore the internal structures responsible for blood filtration
+      and urine production.
+    </p>
+  </div>
+
+  <figure>
+    <img
+      src="https://www.niddk.nih.gov/-/media/Images/Health-Information/Kidney/Kidney_FINAL-Labels_1460x1623.jpg"
+      alt="Cross-section of a human kidney showing its internal anatomy"
+      loading="lazy"
+    >
+    <figcaption>
+      Kidney anatomical illustration — NIDDK
+    </figcaption>
+  </figure>
+</div>
+
+        <div class="function-section">
+          <p class="eyebrow">01 / NORMAL FUNCTION</p>
+          <h4>What does this organ do?</h4>
+          <p id="diseaseFunction"></p>
+        </div>
+
+        <div class="disorder-heading">
+          <div>
+            <p class="eyebrow">02 / MEDICAL CONDITIONS</p>
+            <h4>Common disorders</h4>
+          </div>
+          <span class="muted-label">EDUCATIONAL OVERVIEW</span>
+        </div>
+
+        <div id="disorderCards" class="disorder-grid"></div>
+
+        <div class="transplant-note">
+          <p class="eyebrow">03 / TRANSPLANTATION CONNECTION</p>
+          <h4>How is this related to transplantation?</h4>
+          <p id="transplantConnection"></p>
+        </div>
+
+        <p class="disclaimer">
+          Educational information only. Symptoms can have many causes
+          and cannot be used alone to diagnose a condition.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 03 VIRTUAL LAB -->
+  <section id="lab" class="section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">03 / VIRTUAL LABORATORY</p>
+        <h2>Transplant simulation</h2>
+        <p class="section-description">
+          Explore the basic concept of replacing an organ with a donor organ.
+        </p>
+      </div>
+
+      <span class="section-tag">SIMULATION MODE</span>
+    </div>
+
+    <div class="lab-grid">
+
+      <div class="panel lab-model-panel">
+        <div class="panel-heading">
+          <span>VIRTUAL HUMAN BODY</span>
+          <span class="muted-label">3D MODEL</span>
+        </div>
+
+        <model-viewer
+          id="labBodyModel"
+          src="https://cdn.mint.gg/owned-artifacts/f1b3a80807d23f8693bbc5a9f4b851acfeb8bd0b92312f2e1a3d4f47d06bc450"
+          alt="Anatomical torso for the virtual transplant lab"
+          camera-controls
+          shadow-intensity="1"
+          exposure="1"
+          environment-image="neutral">
+        </model-viewer>
+
+        <p class="model-caption">
+          Virtual patient anatomy
+        </p>
+      </div>
+
+
+      <div class="panel lab-controls">
+
+        <div class="panel-heading">
+          <span>LAB CONTROLS</span>
+          <span class="muted-label">EDUCATIONAL SIMULATION</span>
+        </div>
+
+        <h3>Transplant procedure</h3>
+
+        <label for="labOrgan">Choose an organ</label>
+
+        <select id="labOrgan">
+          <option value="heart">Heart</option>
+          <option value="lungs">Lungs</option>
+          <option value="liver">Liver</option>
+          <option value="kidneys">Kidneys</option>
+        </select>
+
+        <div class="lab-actions">
+          <button id="removeBtn" class="action-button">
+            Remove selected organ
+          </button>
+
+          <button id="replaceBtn" class="action-button highlighted">
+            Replace with donor organ
+          </button>
+
+          <button id="addBtn" class="action-button">
+            Add organ
+          </button>
+        </div>
+
+        <div class="donor-preview">
+          <div class="panel-heading">
+            <span>DONOR ORGAN PREVIEW</span>
+            <span class="status-dot"></span>
+          </div>
+
+          <model-viewer
+            id="donorModel"
+            src="https://cdn.mint.gg/owned-artifacts/8d176044750daa7a9674dc01a416e8e50bc4294d2c99ee1c87c2587ec9d1dae9"
+            alt="Donor organ preview"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            exposure="1"
+            environment-image="neutral">
+          </model-viewer>
+        </div>
+
+        <div id="labMessage" class="lab-message" aria-live="polite">
+          Select an organ to begin the simulation.
+        </div>
+
+        <p class="disclaimer">
+          Educational model only. This does not represent real surgical
+          instructions or medical decisions.
+        </p>
+
+      </div>
+    </div>
+
+
+    <div class="panel status-panel">
+      <div class="panel-heading">
+        <span>VIRTUAL BODY STATUS</span>
+        <span class="muted-label">SIMULATED ORGAN STATUS</span>
+      </div>
+
+      <div id="organStatus" class="status-grid"></div>
+    </div>
+
+  </section>
+
+
+  <!-- 04 TRANSPLANT PROCESS -->
+  <section id="process" class="section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">04 / LEARNING MODULE</p>
+        <h2>The transplant process</h2>
+        <p class="section-description">
+          Understand the main stages of organ transplantation.
+        </p>
+      </div>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-card">
+        <span>01</span>
+        <h3>Medical assessment</h3>
+        <p>
+          Doctors assess the patient's health and determine whether
+          transplantation may be suitable.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span>02</span>
+        <h3>Donor selection</h3>
+        <p>
+          A suitable donor organ is identified and assessed by a
+          specialist medical team.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span>03</span>
+        <h3>Compatibility</h3>
+        <p>
+          Blood groups, tissue markers and other medical factors
+          are considered.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span>04</span>
+        <h3>Transplantation</h3>
+        <p>
+          The donor organ is transplanted by a specialist medical team.
+        </p>
+      </article>
+
+      <article class="process-card">
+        <span>05</span>
+        <h3>Recovery</h3>
+        <p>
+          The recipient receives follow-up care and monitoring for
+          possible complications or rejection.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <a class="logo" href="#">Transplant<span>Lab</span></a>
+  <p>Interactive biology learning project · Educational use only</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
